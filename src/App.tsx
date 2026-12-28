@@ -1,13 +1,32 @@
 import { useState } from "react";
 
 const ICONS = [
-  { id: "about", title: "About Me", variant: "user" },
-  { id: "projects", title: "My Projects", variant: "folder" },
-  { id: "readme", title: "readme.txt", variant: "notepad" },
+  {
+    id: "about",
+    title: "About Me",
+    variant: "user",
+    heading: "Your Name",
+    text: "Two or three sentences about who you are.",
+  },
+  {
+    id: "projects",
+    title: "My Projects",
+    variant: "folder",
+    heading: "My Projects",
+    text: "A short list of things you have built.",
+  },
+  {
+    id: "readme",
+    title: "readme.txt",
+    variant: "notepad",
+    heading: "readme.txt",
+    text: "A note to whoever is visiting your desktop.",
+  },
 ];
 
 export default function App() {
-  const [isOpen, setIsOpen] = useState(false);
+  const [openId, setOpenId] = useState<string | null>(null);
+  const openIcon = ICONS.find((icon) => icon.id === openId);
 
   return (
     <div className="root">
@@ -18,19 +37,19 @@ export default function App() {
               key={icon.id}
               title={icon.title}
               variant={icon.variant}
-              onOpen={() => setIsOpen(true)}
+              onOpen={() => setOpenId(icon.id)}
             />
           ))}
         </div>
 
-        {isOpen && (
+        {openIcon && (
           <div
             className="window"
             style={{ left: 160, top: 90, width: 420, height: 280 }}
           >
             <div className="titlebar">
               <div className="titlebar-icon" />
-              <span className="titlebar-text">About Me</span>
+              <span className="titlebar-text">{openIcon.title}</span>
               <div className="titlebar-buttons">
                 <button type="button" className="tb-btn tb-btn--min" aria-label="Minimize" />
                 <button type="button" className="tb-btn tb-btn--max" aria-label="Maximize" />
@@ -38,14 +57,14 @@ export default function App() {
                   type="button"
                   className="tb-btn tb-btn--close"
                   aria-label="Close"
-                  onClick={() => setIsOpen(false)}
+                  onClick={() => setOpenId(null)}
                 />
               </div>
             </div>
 
             <div className="window-body">
-              <h1>Your Name</h1>
-              <p>Two or three sentences about who you are.</p>
+              <h1>{openIcon.heading}</h1>
+              <p>{openIcon.text}</p>
             </div>
           </div>
         )}
