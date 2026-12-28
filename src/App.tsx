@@ -1,4 +1,5 @@
 import { useState } from "react";
+import Window from "./Window.tsx";
 
 const ICONS = [
   {
@@ -43,30 +44,10 @@ export default function App() {
         </div>
 
         {openIcon && (
-          <div
-            className="window"
-            style={{ left: 160, top: 90, width: 420, height: 280 }}
-          >
-            <div className="titlebar">
-              <div className="titlebar-icon" />
-              <span className="titlebar-text">{openIcon.title}</span>
-              <div className="titlebar-buttons">
-                <button type="button" className="tb-btn tb-btn--min" aria-label="Minimize" />
-                <button type="button" className="tb-btn tb-btn--max" aria-label="Maximize" />
-                <button
-                  type="button"
-                  className="tb-btn tb-btn--close"
-                  aria-label="Close"
-                  onClick={() => setOpenId(null)}
-                />
-              </div>
-            </div>
-
-            <div className="window-body">
-              <h1>{openIcon.heading}</h1>
-              <p>{openIcon.text}</p>
-            </div>
-          </div>
+          <Window title={openIcon.title} onClose={() => setOpenId(null)}>
+            <h1>{openIcon.heading}</h1>
+            <p>{openIcon.text}</p>
+          </Window>
         )}
       </div>
 

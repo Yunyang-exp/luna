@@ -118,6 +118,7 @@ body {
   font-weight: bold;
   text-shadow: 1px 1px 1px rgb(0 0 0 / 0.5);
   cursor: default;
+  touch-action: none; /* let a finger drag the window instead of scrolling */
 }
 
 .titlebar-text {
