@@ -52,6 +52,9 @@ export default function App() {
           ))}
         </div>
 
+        {/* Loop over ICONS, not openIds: zIndex decides which window is on top.
+            Drawing in openIds order would move a window's element when it is
+            raised, and a fast drag would then drop the window. */}
         {ICONS.map((icon, index) => {
           const layer = openIds.indexOf(icon.id);
           if (layer === -1) return null;
@@ -62,7 +65,7 @@ export default function App() {
               title={icon.title}
               initialPosition={{ x: 160 + index * 30, y: 90 + index * 30 }}
               zIndex={layer}
-              onFocus={() => showWindow(icon.id)}
+              onRaise={() => showWindow(icon.id)}
               onClose={() => closeWindow(icon.id)}
             >
               <h1>{icon.heading}</h1>

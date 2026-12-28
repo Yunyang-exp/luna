@@ -7,7 +7,7 @@ interface WindowProps {
   title: string;
   initialPosition: { x: number; y: number };
   zIndex: number;
-  onFocus: () => void;
+  onRaise: () => void;
   onClose: () => void;
   children: ReactNode;
 }
@@ -16,7 +16,7 @@ export default function Window({
   title,
   initialPosition,
   zIndex,
-  onFocus,
+  onRaise,
   onClose,
   children,
 }: WindowProps) {
@@ -66,7 +66,7 @@ export default function Window({
       ref={windowRef}
       className="window"
       style={{ left: position.x, top: position.y, width: 420, height: 280, zIndex }}
-      onPointerDown={onFocus}
+      onPointerDown={onRaise}
     >
       <div
         className="titlebar"
@@ -74,6 +74,7 @@ export default function Window({
         onPointerMove={drag}
         onPointerUp={endDrag}
         onPointerCancel={endDrag}
+        onLostPointerCapture={endDrag}
       >
         <div className="titlebar-icon" />
         <span className="titlebar-text">{title}</span>
