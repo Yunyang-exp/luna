@@ -26,8 +26,17 @@ const ICONS = [
 ];
 
 export default function App() {
-  const [openId, setOpenId] = useState<string | null>(null);
-  const openIcon = ICONS.find((icon) => icon.id === openId);
+  // Ids of the open windows, from back to front. The last one is on top.
+  const [openIds, setOpenIds] = useState<string[]>([]);
+
+  // Opens a window, or brings it to the front if it is already open.
+  function showWindow(id: string) {
+    setOpenIds((ids) => [...ids.filter((openId) => openId !== id), id]);
+  }
+
+  function closeWindow(id: string) {
+    setOpenIds((ids) => ids.filter((openId) => openId !== id));
+  }
 
   return (
     <div className="root">
@@ -38,17 +47,29 @@ export default function App() {
               key={icon.id}
               title={icon.title}
               variant={icon.variant}
-              onOpen={() => setOpenId(icon.id)}
+              onOpen={() => showWindow(icon.id)}
             />
           ))}
         </div>
 
-        {openIcon && (
-          <Window title={openIcon.title} onClose={() => setOpenId(null)}>
-            <h1>{openIcon.heading}</h1>
-            <p>{openIcon.text}</p>
-          </Window>
-        )}
+        {ICONS.map((icon, index) => {
+          const layer = openIds.indexOf(icon.id);
+          if (layer === -1) return null;
+
+          return (
+            <Window
+              key={icon.id}
+              title={icon.title}
+              initialPosition={{ x: 160 + index * 30, y: 90 + index * 30 }}
+              zIndex={layer}
+              onFocus={() => showWindow(icon.id)}
+              onClose={() => closeWindow(icon.id)}
+            >
+              <h1>{icon.heading}</h1>
+              <p>{icon.text}</p>
+            </Window>
+          );
+        })}
       </div>
 
       <div className="taskbar">

@@ -5,12 +5,22 @@ const MIN_VISIBLE = 120; // wider than the three buttons, so some bar is left to
 
 interface WindowProps {
   title: string;
+  initialPosition: { x: number; y: number };
+  zIndex: number;
+  onFocus: () => void;
   onClose: () => void;
   children: ReactNode;
 }
 
-export default function Window({ title, onClose, children }: WindowProps) {
-  const [position, setPosition] = useState({ x: 160, y: 90 });
+export default function Window({
+  title,
+  initialPosition,
+  zIndex,
+  onFocus,
+  onClose,
+  children,
+}: WindowProps) {
+  const [position, setPosition] = useState(initialPosition);
   const windowRef = useRef<HTMLDivElement>(null);
   // Where inside the window the pointer grabbed it. null = not dragging.
   const grabRef = useRef<{ x: number; y: number } | null>(null);
@@ -55,7 +65,8 @@ export default function Window({ title, onClose, children }: WindowProps) {
     <div
       ref={windowRef}
       className="window"
-      style={{ left: position.x, top: position.y, width: 420, height: 280 }}
+      style={{ left: position.x, top: position.y, width: 420, height: 280, zIndex }}
+      onPointerDown={onFocus}
     >
       <div
         className="titlebar"
