@@ -222,6 +222,43 @@ body {
   overflow: hidden;
 }
 
+.task {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex: 0 1 150px;
+  min-width: 0; /* let buttons shrink when the taskbar is full */
+  height: 23px;
+  padding: 0 8px;
+  border: none;
+  border-radius: 3px;
+  background: linear-gradient(to bottom, #5a9bf8 0%, #3c81f0 20%, #3a7ce8 100%);
+  color: #fff;
+  font-family: var(--font);
+  font-size: 11px;
+  cursor: default;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.3);
+}
+
+/* The window in front looks pressed in. */
+.task[aria-pressed="true"] {
+  background: #1e52b7;
+  box-shadow: inset 1px 1px 2px rgb(0 0 0 / 0.5);
+}
+
+.task-icon {
+  flex-shrink: 0;
+  width: 14px;
+  height: 14px;
+  border-radius: 2px;
+}
+
+.task-text {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
 .tray {
   display: flex;
   align-items: center;

@@ -28,10 +28,19 @@ const ICONS = [
 export default function App() {
   // Ids of the open windows, from back to front. The last one is on top.
   const [openIds, setOpenIds] = useState<string[]>([]);
+  // Which of the open windows are hidden down in the taskbar.
+  const [minimizedIds, setMinimizedIds] = useState<string[]>([]);
+  // The window in front: the last open one that is not minimized.
+  const activeId = openIds.findLast((id) => !minimizedIds.includes(id));
 
-  // Opens a window, or brings it to the front if it is already open.
+  // Opens a window, or brings it back and to the front if it is already open.
   function showWindow(id: string) {
     setOpenIds((ids) => [...ids.filter((openId) => openId !== id), id]);
+    setMinimizedIds((ids) => ids.filter((minimizedId) => minimizedId !== id));
+  }
+
+  function minimizeWindow(id: string) {
+    setMinimizedIds((ids) => [...ids, id]);
   }
 
   function closeWindow(id: string) {
@@ -65,7 +74,9 @@ export default function App() {
               title={icon.title}
               initialPosition={{ x: 160 + index * 30, y: 90 + index * 30 }}
               zIndex={layer}
+              isMinimized={minimizedIds.includes(icon.id)}
               onRaise={() => showWindow(icon.id)}
+              onMinimize={() => minimizeWindow(icon.id)}
               onClose={() => closeWindow(icon.id)}
             >
               <h1>{icon.heading}</h1>
@@ -80,7 +91,19 @@ export default function App() {
           <span className="start-flag" />
           start
         </button>
-        <div className="taskbar-items"></div>
+        <div className="taskbar-items">
+          {ICONS.filter((icon) => openIds.includes(icon.id)).map((icon) => (
+            <TaskbarButton
+              key={icon.id}
+              title={icon.title}
+              variant={icon.variant}
+              isActive={icon.id === activeId}
+              onClick={() =>
+                icon.id === activeId ? minimizeWindow(icon.id) : showWindow(icon.id)
+              }
+            />
+          ))}
+        </div>
         <div className="tray"><span>11:45</span></div>
       </div>
     </div>
@@ -99,5 +122,21 @@ function DesktopIcon({ title, variant, onOpen }: DesktopIconProps) {
       <div className={`icon-img icon-img--${variant}`} />
       <span className="icon-label">{title}</span>
     </div>
+  );
+}
+
+interface TaskbarButtonProps {
+  title: string;
+  variant: string;
+  isActive: boolean;
+  onClick: () => void;
+}
+
+function TaskbarButton({ title, variant, isActive, onClick }: TaskbarButtonProps) {
+  return (
+    <button type="button" className="task" aria-pressed={isActive} onClick={onClick}>
+      <span className={`task-icon icon-img--${variant}`} />
+      <span className="task-text">{title}</span>
+    </button>
   );
 }

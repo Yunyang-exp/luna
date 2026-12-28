@@ -7,7 +7,9 @@ interface WindowProps {
   title: string;
   initialPosition: { x: number; y: number };
   zIndex: number;
+  isMinimized: boolean;
   onRaise: () => void;
+  onMinimize: () => void;
   onClose: () => void;
   children: ReactNode;
 }
@@ -16,7 +18,9 @@ export default function Window({
   title,
   initialPosition,
   zIndex,
+  isMinimized,
   onRaise,
+  onMinimize,
   onClose,
   children,
 }: WindowProps) {
@@ -65,7 +69,15 @@ export default function Window({
     <div
       ref={windowRef}
       className="window"
-      style={{ left: position.x, top: position.y, width: 420, height: 280, zIndex }}
+      style={{
+        left: position.x,
+        top: position.y,
+        width: 420,
+        height: 280,
+        zIndex,
+        // Hidden, not removed, so the window remembers its position.
+        display: isMinimized ? "none" : undefined,
+      }}
       onPointerDown={onRaise}
     >
       <div
@@ -79,7 +91,12 @@ export default function Window({
         <div className="titlebar-icon" />
         <span className="titlebar-text">{title}</span>
         <div className="titlebar-buttons">
-          <button type="button" className="tb-btn tb-btn--min" aria-label="Minimize" />
+          <button
+            type="button"
+            className="tb-btn tb-btn--min"
+            aria-label="Minimize"
+            onClick={onMinimize}
+          />
           <button type="button" className="tb-btn tb-btn--max" aria-label="Maximize" />
           <button
             type="button"
