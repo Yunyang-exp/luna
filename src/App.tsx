@@ -118,10 +118,10 @@ interface DesktopIconProps {
 
 function DesktopIcon({ title, variant, onOpen }: DesktopIconProps) {
   return (
-    <div className="icon" onDoubleClick={onOpen}>
-      <div className={`icon-img icon-img--${variant}`} />
+    <button type="button" className="icon" onClick={onOpen}>
+      <span className={`icon-img icon-img--${variant}`} />
       <span className="icon-label">{title}</span>
-    </div>
+    </button>
   );
 }
 

@@ -30,13 +30,17 @@ export default function Window({
   const grabRef = useRef<{ x: number; y: number } | null>(null);
 
   function startDrag(event: PointerEvent<HTMLDivElement>) {
+    const win = windowRef.current;
     const onButton = (event.target as Element).closest("button");
-    if (event.button !== 0 || onButton) return;
+    if (!win || event.button !== 0 || onButton) return;
+
+    // On phones the window fills the desktop, so there is nowhere to drag it.
+    if (win.offsetWidth === win.parentElement?.clientWidth) return;
 
     event.currentTarget.setPointerCapture(event.pointerId);
     grabRef.current = {
-      x: event.clientX - position.x,
-      y: event.clientY - position.y,
+      x: event.clientX - win.offsetLeft,
+      y: event.clientY - win.offsetTop,
     };
   }
 
@@ -70,10 +74,9 @@ export default function Window({
       ref={windowRef}
       className="window"
       style={{
-        left: position.x,
-        top: position.y,
-        width: 420,
-        height: 280,
+        // min() keeps the title bar in view if the browser is made smaller.
+        left: `min(${position.x}px, 100% - ${MIN_VISIBLE}px)`,
+        top: `min(${position.y}px, 100% - ${TITLEBAR_HEIGHT}px)`,
         zIndex,
         // Hidden, not removed, so the window remembers its position.
         display: isMinimized ? "none" : undefined,

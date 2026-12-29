@@ -26,6 +26,12 @@ html, body, #root {
   margin: 0;
 }
 
+/* Stop iPhones from enlarging the text when the phone is turned sideways. */
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
 body {
   font-family: var(--font);
   font-size: 11px;
@@ -65,9 +71,12 @@ body {
   flex-direction: column;
   align-items: center;
   gap: 3px;
+  border: none;
+  background: none;
   color: #fff;
+  font: inherit;
   text-align: center;
-  cursor: default;
+  cursor: pointer;
 }
 
 .icon-img {
@@ -94,6 +103,8 @@ body {
   position: absolute;
   display: flex;
   flex-direction: column;
+  width: 420px;
+  height: 280px;
   background: var(--face);
   border: 3px solid var(--border-blue);
   border-top: none;
@@ -273,4 +284,32 @@ body {
 :focus-visible {
   outline: 1px dotted #fff;
   outline-offset: 1px;
+}
+
+/* Phones, upright or sideways: windows fill the desktop, and everything you
+   tap or read is bigger. Keep this last, so it overrides the rules above.
+   640 and 460 are the smallest sizes where all three windows fit where they
+   first open. Raise them if you add another window. */
+@media (max-width: 640px), (max-height: 460px) {
+  .window {
+    /* !important beats the position that Window.tsx sets with style={...} */
+    left: 0 !important;
+    top: 0 !important;
+    width: 100%;
+    height: 100%;
+  }
+
+  .titlebar { height: 40px; font-size: 14px; }
+  .titlebar-buttons { gap: 6px; }
+  .tb-btn { width: 32px; height: 32px; }
+
+  .window-body { font-size: 16px; }
+  .window-body h1 { font-size: 20px; }
+
+  .icon { width: 88px; font-size: 13px; }
+  .icon-img { width: 44px; height: 44px; }
+
+  .taskbar { height: 42px; }
+  .task { height: 34px; padding: 0 6px; font-size: 12px; }
+  .tray { display: none; } /* phones already show the time */
 }
