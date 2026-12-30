@@ -1,4 +1,5 @@
 import { useState } from "react";
+import Clock from "./Clock.tsx";
 import Window from "./Window.tsx";
 
 const ICONS = [
@@ -104,7 +105,7 @@ export default function App() {
             />
           ))}
         </div>
-        <div className="tray"><span>11:45</span></div>
+        <div className="tray"><Clock /></div>
       </div>
     </div>
   );
