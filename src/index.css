@@ -48,7 +48,8 @@ body {
 .desktop {
   position: relative;
   flex: 1;
-  overflow: hidden;
+  min-height: 0; /* let it shrink on short screens */
+  overflow: clip; /* like hidden, but the Tab key cannot scroll it either */
   background: linear-gradient(to bottom,
     #4b9ae4 0%, #85c3f0 45%, #c8e3a0 55%, #5a9e2f 70%, #3f7d1f 100%);
 }
@@ -147,6 +148,8 @@ body {
 .titlebar-buttons { display: flex; gap: 2px; }
 
 .tb-btn {
+  display: grid;
+  place-items: center;
   width: 21px;
   height: 21px;
   padding: 0;
@@ -161,7 +164,16 @@ body {
   background: linear-gradient(to bottom, #f08e6a, #d13e1c);
 }
 
+.tb-btn--close .tb-symbol { stroke-width: 2; }
+
 .tb-btn:active { filter: brightness(0.85); }
+
+.tb-symbol {
+  width: 11px;
+  height: 11px;
+  fill: none;
+  stroke: #fff;
+}
 
 .window-body {
   flex: 1;
@@ -302,6 +314,8 @@ body {
   .titlebar { height: 40px; font-size: 14px; }
   .titlebar-buttons { gap: 6px; }
   .tb-btn { width: 32px; height: 32px; }
+  .tb-btn--max { display: none; } /* windows already fill the screen */
+  .tb-symbol { width: 16px; height: 16px; }
 
   .window-body { font-size: 16px; }
   .window-body h1 { font-size: 20px; }
