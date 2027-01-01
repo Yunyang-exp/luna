@@ -1,13 +1,17 @@
 import { useState } from "react";
 import Clock from "./Clock.tsx";
+import StartMenu from "./StartMenu.tsx";
 import Window from "./Window.tsx";
+
+// Shown in the About Me window and at the top of the Start menu.
+const USER_NAME = "Your Name";
 
 const ICONS = [
   {
     id: "about",
     title: "About Me",
     variant: "user",
-    heading: "Your Name",
+    heading: USER_NAME,
     text: "Two or three sentences about who you are.",
   },
   {
@@ -88,10 +92,16 @@ export default function App() {
       </div>
 
       <div className="taskbar">
-        <button type="button" className="start">
+        <button type="button" className="start" popoverTarget="start-menu">
           <span className="start-flag" />
           start
         </button>
+        <StartMenu
+          id="start-menu"
+          userName={USER_NAME}
+          items={ICONS}
+          onOpen={showWindow}
+        />
         <div className="taskbar-items">
           {ICONS.filter((icon) => openIds.includes(icon.id)).map((icon) => (
             <TaskbarButton

@@ -16,6 +16,7 @@
 
   --face: #ece9d8;
   --face-dark: #aca899;
+  --taskbar-height: 30px;
   --font: tahoma, "Trebuchet MS", sans-serif;
 }
 
@@ -195,7 +196,7 @@ body {
 .taskbar {
   display: flex;
   align-items: stretch;
-  height: 30px;
+  height: var(--taskbar-height);
   flex-shrink: 0;
   background: linear-gradient(to bottom,
     var(--taskbar-1) 0%,
@@ -227,6 +228,12 @@ body {
 
 .start:active { filter: brightness(0.9); }
 
+/* The Start button stays pressed in while its menu is open. */
+.start:has(+ .start-menu:popover-open) {
+  filter: brightness(0.85);
+  box-shadow: inset 1px 1px 3px rgb(0 0 0 / 0.5);
+}
+
 .start-flag {
   width: 18px; height: 18px; border-radius: 2px;
   background:
@@ -234,6 +241,66 @@ body {
       top left / 100% 50% no-repeat,
     linear-gradient(135deg, #00a4ef 0 50%, #ffb900 50% 100%)
       bottom left / 100% 50% no-repeat;
+}
+
+/* Do not set display here: that would show the menu while it is closed. */
+.start-menu {
+  /* A popover opens in the middle of the screen, so move it to the corner. */
+  inset: auto auto var(--taskbar-height) 0;
+  margin: 0;
+  width: 240px;
+  max-width: 100%;
+  max-height: calc(100% - var(--taskbar-height));
+  padding: 0;
+  border: 2px solid var(--border-blue);
+  border-bottom: none;
+  border-radius: 8px 8px 0 0;
+  background: #fff;
+  box-shadow: 3px -1px 10px rgb(0 0 0 / 0.4);
+}
+
+.start-menu-user {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px;
+  background: linear-gradient(to bottom,
+    var(--title-1) 0%, var(--title-3) 40%, var(--title-4) 100%);
+  border-bottom: 2px solid #f0a040;
+  color: #fff;
+  font-size: 14px;
+  font-weight: bold;
+  text-shadow: 1px 1px 1px rgb(0 0 0 / 0.5);
+}
+
+.start-menu-items { padding: 6px; }
+
+.start-menu-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 5px 6px;
+  border: none;
+  background: none;
+  color: #222;
+  font: inherit;
+  text-align: left;
+  cursor: default;
+}
+
+.start-menu-item:hover,
+.start-menu-item:focus-visible {
+  background: #2f71cd;
+  color: #fff;
+}
+
+.start-menu-icon {
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  border-radius: 3px;
+  box-shadow: 0 0 2px rgb(0 0 0 / 0.5);
 }
 
 .taskbar-items {
@@ -303,6 +370,8 @@ body {
    640 and 460 are the smallest sizes where all three windows fit where they
    first open. Raise them if you add another window. */
 @media (max-width: 640px), (max-height: 460px) {
+  :root { --taskbar-height: 42px; }
+
   .window {
     /* !important beats the position that Window.tsx sets with style={...} */
     left: 0 !important;
@@ -323,7 +392,8 @@ body {
   .icon { width: 88px; font-size: 13px; }
   .icon-img { width: 44px; height: 44px; }
 
-  .taskbar { height: 42px; }
+  .start-menu-item { padding: 10px 8px; font-size: 16px; }
+
   .task { height: 34px; padding: 0 6px; font-size: 12px; }
   .tray { display: none; } /* phones already show the time */
 }
